@@ -1,0 +1,62 @@
+table 'book list'
+	lineageTag: 505b2dec-26bd-4472-8a8d-fdcce6f49b35
+
+	column 'Column1.1'
+		dataType: string
+		lineageTag: 18357577-c919-4556-93cd-1863c39a624f
+		summarizeBy: none
+		sourceColumn: Column1.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Column1.2'
+		dataType: string
+		lineageTag: c0971b6a-3235-4bb4-ad66-88c48d88dab0
+		summarizeBy: none
+		sourceColumn: Column1.2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Column1.3'
+		dataType: string
+		lineageTag: 7dff9f91-5bf4-4331-84f2-d1681bc9eaaa
+		summarizeBy: none
+		sourceColumn: Column1.3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 5f52b3d6-7329-4b42-b61b-52229dc6979c
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: e3e38953-4472-4bc5-90eb-778fa6cc377d
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'book list' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\herbertagbozo\Downloads\book list.txt"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Column1] <> "" and [Column1] <> "Bookstore stock list")),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Filtered Rows", "Column1", Splitter.SplitTextByDelimiter("by", QuoteStyle.Csv), {"Column1.1", "Column1.2", "Column1.3"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Column1.1", type text}, {"Column1.2", type text}, {"Column1.3", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1","*","",Replacer.ReplaceText,{"Column1.2"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value",null,"",Replacer.ReplaceValue,{"Column1.3"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,"",Replacer.ReplaceValue,{"Column1.2"})
+				in
+				    #"Replaced Value2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

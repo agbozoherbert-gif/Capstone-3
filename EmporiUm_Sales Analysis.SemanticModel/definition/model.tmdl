@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Inventory Categories","Regional Directors","Online Sales","Products","Shipper List","Store Locations","Store Sales","Store Managers","State Regions"]
+annotation PBI_QueryOrder = ["Inventory Categories","Regional Directors","Online Sales","Products","Shipper List","Store Locations","Store Sales","Store Managers","State Regions","book list"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -19,11 +19,13 @@ ref table Products
 ref table 'Shipper List'
 ref table 'Store Locations'
 ref table 'Store Sales'
-ref table DateTableTemplate_b39c981e-3f1e-4c21-9172-87533b1cd392
-ref table LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7
 ref table 'Store Managers'
 ref table 'State Regions'
-ref table LocalDateTable_afc4f608-834f-4118-9005-e2df358ba9ff
+ref table Calendar
+ref table DateTableTemplate_36bd0a6f-d3e8-4417-85cc-36f65dda1bdb
+ref table LocalDateTable_641785a7-f33b-494c-804f-1c7380efcb3f
+ref table 'Sales Channel'
+ref table 'book list'
 
 ref cultureInfo en-US
 

@@ -1,0 +1,36 @@
+table 'Sales Channel'
+	lineageTag: cce4a0ea-1122-41a3-9532-f932447a9037
+
+	measure 'Channel Revenue' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Sales Channel'[Channel]),
+			    "Physical Store", [Store Sales Revenue],
+			    "Online", [Online Sales Revenue]
+			)
+		lineageTag: 8fea1799-9b42-46ea-915c-25e76ade6825
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Channel
+		lineageTag: 7b03431e-faf0-4d2a-84e9-498aa52b54e1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Channel]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Channel' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Channel", STRING,
+				    {
+				        {"Physical Store"},
+				        {"Online"}
+				    }
+				)
+
+	annotation PBI_Id = 3713102e68144ad284859ee6cd9a6b5a
+

@@ -1,8 +1,3 @@
-relationship ef7147f5-6155-4127-ae7c-15778d422dee
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Store Sales'.'Transaction Date'
-	toColumn: LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7.Date
-
 relationship AutoDetected_7c72a962-a240-416a-93f8-94a0be4a968d
 	fromColumn: 'Online Sales'.'Prod Num'
 	toColumn: Products.'Prod Num'
@@ -18,11 +13,6 @@ relationship AutoDetected_abd69ef4-8877-47dd-9f59-9a9621d29fc0
 relationship AutoDetected_c8688c14-0838-4aba-8dc7-cb1f8c7f53f0
 	fromColumn: 'Store Sales'.'Store ID'
 	toColumn: 'Store Locations'.'Store ID'
-
-relationship 11cfea96-aa1f-4408-9469-16113d3444aa
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Online Sales'.'Transaction Date'
-	toColumn: LocalDateTable_afc4f608-834f-4118-9005-e2df358ba9ff.Date
 
 relationship AutoDetected_c894a106-50f8-43e3-be2c-657eef8c8f11
 	fromColumn: 'Online Sales'.Category
@@ -50,4 +40,17 @@ relationship AutoDetected_9f2b36b7-f20e-4329-a573-15d338092a52
 	fromCardinality: one
 	fromColumn: 'State Regions'.State
 	toColumn: 'Store Managers'.State
+
+relationship e950ef2c-73af-4357-8b64-6f02b0aa7aee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_641785a7-f33b-494c-804f-1c7380efcb3f.Date
+
+relationship d3e5b849-a2a0-e783-54f7-a68b59c9241c
+	fromColumn: 'Store Sales'.'Transaction Date'
+	toColumn: Calendar.Date
+
+relationship 8d0bc5aa-9507-53a9-4adf-369e18a6d921
+	fromColumn: 'Online Sales'.'Transaction Date'
+	toColumn: Calendar.Date
 

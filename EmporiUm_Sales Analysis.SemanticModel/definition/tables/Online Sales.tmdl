@@ -61,11 +61,6 @@ table 'Online Sales'
 		summarizeBy: none
 		sourceColumn: Transaction Date
 
-		variation Variation
-			isDefault
-			relationship: 11cfea96-aa1f-4408-9469-16113d3444aa
-			defaultHierarchy: LocalDateTable_afc4f608-834f-4118-9005-e2df358ba9ff.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

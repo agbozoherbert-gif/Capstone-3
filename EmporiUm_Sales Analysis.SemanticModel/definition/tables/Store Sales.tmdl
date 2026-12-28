@@ -1,17 +1,79 @@
 table 'Store Sales'
 	lineageTag: e7fd0397-659d-4550-949f-bdd99ea06cd3
 
+	measure 'Total Sales' = ```
+			
+			SUM('Store Sales'[Sale Amount]) +
+			SUM('Online Sales'[Sales Total]) 
+			```
+		lineageTag: abe612aa-adab-499f-9ac9-298dfde6fb9a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Transactions' =
+			
+			COUNTROWS('Store Sales') +
+			COUNTROWS('Online Sales')
+		formatString: 0
+		lineageTag: f0021ae6-895c-4c6a-a074-162938f530fc
+
+	measure 'Average Transaction Value' =
+			
+			DIVIDE([Total Sales], [Total Transactions])
+		lineageTag: 8fe24192-dd9f-4ba3-8293-e93c3b33cfd3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Online Sales Contribution' =
+			
+			DIVIDE(
+			    SUM('Online Sales'[Sales Total]),
+			    [Total Sales]
+			)
+		lineageTag: 7746ee84-da57-462b-8a49-1bc6cc14ed22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Store Sales Revenue' =
+			
+			SUM('Store Sales'[Sale Amount])
+		lineageTag: 5e023fc8-147b-45fe-888a-5ecc9ea18e71
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Online Sales Revenue' =
+			
+			SUM('Online Sales'[Sales Total])
+		lineageTag: 820cf088-2610-4a90-91fb-a202c6062ecf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Year Sales' =
+			
+			CALCULATE(
+			    [Total Sales],
+			    DATEADD('Calendar'[Date], -1, YEAR)
+			)
+		lineageTag: 6c316cd8-474b-4a40-9fa1-1906aa55ad24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Sales Growth %' =
+			
+			DIVIDE(
+			    [Total Sales] - [Previous Year Sales],
+			    [Previous Year Sales]
+			)
+		lineageTag: 0fd652e1-6385-43b1-a8f4-82c5d96d5b6c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Transaction Date'
 		dataType: dateTime
 		formatString: Long Date
 		lineageTag: 9f383274-b05c-4985-8d3e-9042cd4f14d7
 		summarizeBy: none
 		sourceColumn: Transaction Date
-
-		variation Variation
-			isDefault
-			relationship: ef7147f5-6155-4127-ae7c-15778d422dee
-			defaultHierarchy: LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

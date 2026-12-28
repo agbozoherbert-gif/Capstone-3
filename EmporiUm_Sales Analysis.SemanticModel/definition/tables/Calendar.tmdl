@@ -1,0 +1,40 @@
+table Calendar
+	lineageTag: 55feeaa8-11b0-462f-84ce-1f8283c01454
+
+	column Date
+		formatString: General Date
+		lineageTag: d141ffd1-3885-470f-8491-651c5ec9e795
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: e950ef2c-73af-4357-8b64-6f02b0aa7aee
+			defaultHierarchy: LocalDateTable_641785a7-f33b-494c-804f-1c7380efcb3f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				CALENDAR(
+				    MINX(
+				        UNION(
+				            SELECTCOLUMNS('Store Sales', "Date", 'Store Sales'[Transaction Date]),
+				            SELECTCOLUMNS('Online Sales', "Date", 'Online Sales'[Transaction Date])
+				        ),
+				        [Date]
+				    ),
+				    MAXX(
+				        UNION(
+				            SELECTCOLUMNS('Store Sales', "Date", 'Store Sales'[Transaction Date]),
+				            SELECTCOLUMNS('Online Sales', "Date", 'Online Sales'[Transaction Date])
+				        ),
+				        [Date]
+				    )
+				)
+
+	annotation PBI_Id = df08dd554acc4b2fb7f7cd6be060055d
+
