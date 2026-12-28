@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Inventory Categories","Management Team","Online Sales","Products","Shipper List","Store Locations","Store Sales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Inventory Categories'
+ref table 'Management Team'
+ref table 'Online Sales'
+ref table Products
+ref table 'Shipper List'
+ref table 'Store Locations'
+ref table 'Store Sales'
+ref table DateTableTemplate_b39c981e-3f1e-4c21-9172-87533b1cd392
+ref table LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7
+
+ref cultureInfo en-US
+

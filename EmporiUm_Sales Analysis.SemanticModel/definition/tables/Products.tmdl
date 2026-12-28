@@ -1,0 +1,48 @@
+table Products
+	lineageTag: a5f2f10b-12c3-4c1f-b2d0-bcd29b09b97e
+
+	column 'Prod Num'
+		dataType: string
+		lineageTag: c839dab2-2442-4696-b162-010efb8a7113
+		summarizeBy: none
+		sourceColumn: Prod Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: a755e5c1-579e-44f1-b273-36fb9abeb141
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 3a99ca20-4914-4d2e-a70d-bcc9da2e6830
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 43811baf-46d4-4414-8023-5b60bf8e13c3
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    Products_Sheet = Source{[Item="Products",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Products_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Prod Num", type text}, {"Product", type any}, {"Category", type text}, {"Subcategory", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

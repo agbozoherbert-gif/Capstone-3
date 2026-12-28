@@ -1,0 +1,69 @@
+table 'Online Sales'
+	lineageTag: e5b92f73-0202-49e5-8377-d13709bc8d7b
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5389725e-aabb-4614-b80f-677ab98fef1a
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 46cb3cd9-ed23-45d5-9937-effab6ff1d51
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b031a0f-3fde-4508-b127-a8a2d67dfd95
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prod Num'
+		dataType: string
+		lineageTag: 62f09da3-aa2c-4151-a28c-a433e84783d8
+		summarizeBy: none
+		sourceColumn: Prod Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Total'
+		dataType: double
+		lineageTag: cc0bf98c-f770-493a-b4dc-11f61bbeff5e
+		summarizeBy: sum
+		sourceColumn: Sales Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ship-to State'
+		dataType: string
+		lineageTag: 395ca76c-e0c9-447f-a977-59aee434f9f5
+		summarizeBy: none
+		sourceColumn: Ship-to State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Online Sales' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    #"Online Sales_Sheet" = Source{[Item="Online Sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Online Sales_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"Month", Int64.Type}, {"Day", Int64.Type}, {"Prod Num", type text}, {"Sales Total", type number}, {"Ship-to State", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "EmporiUm_Sales Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a8be9ceb-25f5-4d4c-8460-a5eaf54370bb"
+  }
+}

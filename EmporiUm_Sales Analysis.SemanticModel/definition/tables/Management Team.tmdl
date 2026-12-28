@@ -1,0 +1,80 @@
+table 'Management Team'
+	lineageTag: 022399c1-9061-48c4-9927-992e2729b252
+
+	column Region
+		dataType: string
+		lineageTag: a342cdd1-0094-488b-a7e0-fd58e2358be2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Director
+		dataType: string
+		lineageTag: 70bf8898-49ac-461f-987a-393661e255b6
+		summarizeBy: none
+		sourceColumn: Director
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 39d2d00b-2f73-4032-a97d-9f4ac3df8a5e
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 6e31a50f-f117-465d-ad58-45c7bd38264f
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Manager'
+		dataType: string
+		lineageTag: ef606880-6f5c-4298-8c12-1511483437c6
+		summarizeBy: none
+		sourceColumn: Store Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column6
+		dataType: string
+		lineageTag: bc40512b-2991-4a54-91b0-89561af08506
+		summarizeBy: none
+		sourceColumn: Column6
+
+		annotation SummarizationSetBy = Automatic
+
+	column State_1
+		dataType: string
+		lineageTag: 22c09da8-6f80-4a09-a066-253b8108f0f7
+		summarizeBy: none
+		sourceColumn: State_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_2
+		dataType: string
+		lineageTag: 9b6a482b-f308-4e98-992e-6a2acd4aeac5
+		summarizeBy: none
+		sourceColumn: Region_2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Management Team' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    #"Management Team_Sheet" = Source{[Item="Management Team",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Management Team_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Region", type text}, {"Director", type text}, {"Column3", type any}, {"State", type text}, {"Store Manager", type text}, {"Column6", type any}, {"State_1", type text}, {"Region_2", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

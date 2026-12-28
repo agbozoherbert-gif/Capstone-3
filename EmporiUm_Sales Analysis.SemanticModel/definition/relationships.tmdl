@@ -1,0 +1,25 @@
+relationship ef7147f5-6155-4127-ae7c-15778d422dee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Store Sales'.'Transaction Date'
+	toColumn: LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7.Date
+
+relationship AutoDetected_9b1c4f04-b41b-435e-8c81-7fa3af2942e4
+	fromColumn: 'Store Locations'.State
+	toColumn: 'Management Team'.State
+
+relationship AutoDetected_7c72a962-a240-416a-93f8-94a0be4a968d
+	fromColumn: 'Online Sales'.'Prod Num'
+	toColumn: Products.'Prod Num'
+
+relationship AutoDetected_0ff0f861-bf09-4265-acf0-086eff536e8b
+	fromColumn: 'Store Sales'.'Prod Num'
+	toColumn: Products.'Prod Num'
+
+relationship AutoDetected_abd69ef4-8877-47dd-9f59-9a9621d29fc0
+	fromColumn: 'Online Sales'.'Ship-to State'
+	toColumn: 'Shipper List'.'Ship-to State'
+
+relationship AutoDetected_c8688c14-0838-4aba-8dc7-cb1f8c7f53f0
+	fromColumn: 'Store Sales'.'Store ID'
+	toColumn: 'Store Locations'.'Store ID'
+

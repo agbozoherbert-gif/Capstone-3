@@ -1,0 +1,69 @@
+table 'Store Sales'
+	lineageTag: e7fd0397-659d-4550-949f-bdd99ea06cd3
+
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f383274-b05c-4985-8d3e-9042cd4f14d7
+		summarizeBy: none
+		sourceColumn: Transaction Date
+
+		variation Variation
+			isDefault
+			relationship: ef7147f5-6155-4127-ae7c-15778d422dee
+			defaultHierarchy: LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 005f35f4-fdbe-478f-92f8-c429e1bea4a1
+		summarizeBy: none
+		sourceColumn: Store ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prod Num'
+		dataType: string
+		lineageTag: 185aac67-124c-49c9-bd0d-8168f2e5f2f2
+		summarizeBy: none
+		sourceColumn: Prod Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: f8fde22e-e2bd-468b-8e9a-547686887dcc
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Amount'
+		dataType: double
+		lineageTag: 70791be5-9307-48ce-8c2c-bc819edc0d02
+		summarizeBy: sum
+		sourceColumn: Sale Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Store Sales' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    #"Store Sales_Sheet" = Source{[Item="Store Sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Store Sales_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Transaction Date", type date}, {"Store ID", Int64.Type}, {"Prod Num", type text}, {"Category", type any}, {"Sale Amount", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

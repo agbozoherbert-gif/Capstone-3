@@ -1,0 +1,42 @@
+table 'Shipper List'
+	lineageTag: 2e234fb8-6a14-4c36-aa89-5a9d2786861c
+
+	column 'Ship-to State'
+		dataType: string
+		lineageTag: bb6ab6bd-a8bf-4b00-8c83-78d910af8379
+		summarizeBy: none
+		sourceColumn: Ship-to State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Shipper'
+		dataType: string
+		lineageTag: 53476401-49c9-4cdb-ac83-52fc28602fc2
+		summarizeBy: none
+		sourceColumn: Preferred Shipper
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Volume Discount'
+		dataType: double
+		lineageTag: d4cee68b-64cd-4474-a390-e3fae241dea9
+		summarizeBy: none
+		sourceColumn: Volume Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Shipper List' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    #"Shipper List_Sheet" = Source{[Item="Shipper List",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Shipper List_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Ship-to State", type text}, {"Preferred Shipper", type text}, {"Volume Discount", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,31 @@
+table 'Inventory Categories'
+	lineageTag: 5e3ca164-7da8-4cf0-99d1-8033043ae511
+
+	column Column1
+		dataType: string
+		lineageTag: d23da3ce-b7a0-4646-9bcd-02ae457d5e04
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 5b40c8ac-ce6b-4b9b-8bbd-f7c33a6969dc
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inventory Categories' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    #"Inventory Categories_Sheet" = Source{[Item="Inventory Categories",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(#"Inventory Categories_Sheet",{{"Column1", type text}, {"Column2", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
