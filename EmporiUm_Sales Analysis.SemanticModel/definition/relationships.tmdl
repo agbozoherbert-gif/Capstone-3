@@ -3,10 +3,6 @@ relationship ef7147f5-6155-4127-ae7c-15778d422dee
 	fromColumn: 'Store Sales'.'Transaction Date'
 	toColumn: LocalDateTable_d37643ce-34d3-4a64-9aee-aa4967b1d2e7.Date
 
-relationship AutoDetected_9b1c4f04-b41b-435e-8c81-7fa3af2942e4
-	fromColumn: 'Store Locations'.State
-	toColumn: 'Management Team'.State
-
 relationship AutoDetected_7c72a962-a240-416a-93f8-94a0be4a968d
 	fromColumn: 'Online Sales'.'Prod Num'
 	toColumn: Products.'Prod Num'
@@ -22,4 +18,36 @@ relationship AutoDetected_abd69ef4-8877-47dd-9f59-9a9621d29fc0
 relationship AutoDetected_c8688c14-0838-4aba-8dc7-cb1f8c7f53f0
 	fromColumn: 'Store Sales'.'Store ID'
 	toColumn: 'Store Locations'.'Store ID'
+
+relationship 11cfea96-aa1f-4408-9469-16113d3444aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Online Sales'.'Transaction Date'
+	toColumn: LocalDateTable_afc4f608-834f-4118-9005-e2df358ba9ff.Date
+
+relationship AutoDetected_c894a106-50f8-43e3-be2c-657eef8c8f11
+	fromColumn: 'Online Sales'.Category
+	toColumn: 'Inventory Categories'.Category
+
+relationship AutoDetected_910ae129-a09d-490f-8247-cfc324ed6e1a
+	fromColumn: 'Store Sales'.Category
+	toColumn: 'Inventory Categories'.Category
+
+relationship AutoDetected_2716aec9-3049-442d-925d-a0361bf51923
+	fromColumn: 'State Regions'.Region
+	toColumn: 'Regional Directors'.Region
+
+relationship AutoDetected_6c7df7cc-26f8-434c-8d13-bf7b1e58e26b
+	fromColumn: 'Store Locations'.State
+	toColumn: 'Store Managers'.State
+
+relationship AutoDetected_5497a51c-2826-4840-8809-c6c0983a97b6
+	isActive: false
+	fromColumn: 'Store Sales'.State
+	toColumn: 'Store Managers'.State
+
+relationship AutoDetected_9f2b36b7-f20e-4329-a573-15d338092a52
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'State Regions'.State
+	toColumn: 'Store Managers'.State
 

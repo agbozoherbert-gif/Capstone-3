@@ -54,6 +54,46 @@ table 'Online Sales'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Transaction Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3a6bc4a3-6622-4798-acce-774352d5cef2
+		summarizeBy: none
+		sourceColumn: Transaction Date
+
+		variation Variation
+			isDefault
+			relationship: 11cfea96-aa1f-4408-9469-16113d3444aa
+			defaultHierarchy: LocalDateTable_afc4f608-834f-4118-9005-e2df358ba9ff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Product
+		dataType: string
+		lineageTag: af1728a7-38ae-41e1-9076-ce184d518149
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: c480c8e0-8b9d-48ec-99ea-d1581b20a89d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: f27b32bb-2021-4840-a15e-a04e4c7e47ef
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Online Sales' = m
 		mode: import
 		source =
@@ -61,9 +101,16 @@ table 'Online Sales'
 				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
 				    #"Online Sales_Sheet" = Source{[Item="Online Sales",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Online Sales_Sheet", [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"Month", Int64.Type}, {"Day", Int64.Type}, {"Prod Num", type text}, {"Sales Total", type number}, {"Ship-to State", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"Month", Int64.Type}, {"Day", Int64.Type}, {"Prod Num", type text}, {"Sales Total", type number}, {"Ship-to State", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Transaction Date", each #date([Year], [Month], [Day])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Transaction Date", type date}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type1", {"Prod Num"}, Products, {"Prod Num"}, "Products", JoinKind.LeftOuter),
+				    #"Expanded Products" = Table.ExpandTableColumn(#"Merged Queries", "Products", {"Product", "Category", "Subcategory"}, {"Products.Product", "Products.Category", "Products.Subcategory"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded Products",{{"Products.Product", "Product"}, {"Products.Category", "Category"}, {"Products.Subcategory", "Subcategory"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

@@ -1,0 +1,35 @@
+table 'Store Managers'
+	lineageTag: d224b843-b384-4c27-93e0-6c724f2ddf6e
+
+	column State
+		dataType: string
+		lineageTag: 15d9f982-d5e1-4cbc-8077-0b547b0ba04d
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Manager'
+		dataType: string
+		lineageTag: 64bdd908-1b57-4a86-9de9-839b147a3001
+		summarizeBy: none
+		sourceColumn: Store Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Store Managers' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
+				    #"Management Team_Sheet" = Source{[Item="Management Team",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Management Team_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Region", type text}, {"Director", type text}, {"Column3", type any}, {"State", type text}, {"Store Manager", type text}, {"Column6", type any}, {"State_1", type text}, {"Region_2", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"State", "Store Manager"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

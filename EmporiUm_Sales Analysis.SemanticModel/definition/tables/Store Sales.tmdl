@@ -34,14 +34,6 @@ table 'Store Sales'
 
 		annotation SummarizationSetBy = Automatic
 
-	column Category
-		dataType: string
-		lineageTag: f8fde22e-e2bd-468b-8e9a-547686887dcc
-		summarizeBy: none
-		sourceColumn: Category
-
-		annotation SummarizationSetBy = Automatic
-
 	column 'Sale Amount'
 		dataType: double
 		lineageTag: 70791be5-9307-48ce-8c2c-bc819edc0d02
@@ -52,6 +44,46 @@ table 'Store Sales'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column Product
+		dataType: string
+		lineageTag: f735684f-6586-49fe-ac14-ffd231d73bf1
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: cfe3b933-a5b8-47e7-be99-7b9123589c73
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: e73c98f0-8f3c-440a-852a-ece6f88316e6
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Location'
+		dataType: string
+		lineageTag: f2007e1c-b4ca-416e-9fb1-b9ace8a84aae
+		summarizeBy: none
+		sourceColumn: Store Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: b36a6f16-6650-4f1b-a8f5-34fd3672febe
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Store Sales' = m
 		mode: import
 		source =
@@ -59,9 +91,16 @@ table 'Store Sales'
 				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
 				    #"Store Sales_Sheet" = Source{[Item="Store Sales",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Store Sales_Sheet", [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Transaction Date", type date}, {"Store ID", Int64.Type}, {"Prod Num", type text}, {"Category", type any}, {"Sale Amount", type number}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Transaction Date", type date}, {"Store ID", Int64.Type}, {"Prod Num", type text}, {"Category", type any}, {"Sale Amount", type number}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Prod Num"}, Products, {"Prod Num"}, "Products", JoinKind.LeftOuter),
+				    #"Expanded Products" = Table.ExpandTableColumn(#"Merged Queries", "Products", {"Product", "Category", "Subcategory"}, {"Products.Product", "Products.Category", "Products.Subcategory"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Products",{"Category"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Products.Category", "Category"}, {"Products.Subcategory", "Subcategory"}, {"Products.Product", "Product"}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns", {"Store ID"}, #"Store Locations", {"Store ID"}, "Store Locations", JoinKind.LeftOuter),
+				    #"Expanded Store Locations" = Table.ExpandTableColumn(#"Merged Queries1", "Store Locations", {"Store Location", "State"}, {"Store Locations.Store Location", "Store Locations.State"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Store Locations",{{"Store Locations.Store Location", "Store Location"}, {"Store Locations.State", "State"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns1"
 
 	annotation PBI_NavigationStepName = Navigation
 

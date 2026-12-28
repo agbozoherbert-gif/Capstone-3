@@ -1,0 +1,138 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1704.5199090335645,
+            "y": 570.71577976026765
+          },
+          "nodeIndex": "Inventory Categories",
+          "nodeLineageTag": "5e3ca164-7da8-4cf0-99d1-8033043ae511",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186.3455610731976,
+            "y": 823.345803747643
+          },
+          "nodeIndex": "Online Sales",
+          "nodeLineageTag": "e5b92f73-0202-49e5-8377-d13709bc8d7b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.14678435222356,
+            "y": 646.90579382204919
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "a5f2f10b-12c3-4c1f-b2d0-bcd29b09b97e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470.5199090335645,
+            "y": 1067.4315595205353
+          },
+          "nodeIndex": "Shipper List",
+          "nodeLineageTag": "2e234fb8-6a14-4c36-aa89-5a9d2786861c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.17646332325057,
+            "y": 222.56823581511139
+          },
+          "nodeIndex": "Store Locations",
+          "nodeLineageTag": "4809fffe-cb52-4309-bf7a-75237687f30b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 617.93061692718993,
+            "y": 424.71645575378977
+          },
+          "nodeIndex": "Store Sales",
+          "nodeLineageTag": "e7fd0397-659d-4550-949f-bdd99ea06cd3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Regional Directors",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.5199090335645,
+            "y": 520.71577976026765
+          },
+          "nodeIndex": "State Regions",
+          "nodeLineageTag": "fbdb7da3-8628-46de-8990-9f7bfb93bdf6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.5199090335645,
+            "y": 520.71577976026765
+          },
+          "nodeIndex": "Store Managers",
+          "nodeLineageTag": "d224b843-b384-4c27-93e0-6c724f2ddf6e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
