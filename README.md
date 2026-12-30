@@ -12,7 +12,7 @@ The analysis covers January 2022 through December 2025 and provides business ins
 
 ## Interactive Power BI Report
 
-[Open the EmporiUm Sales Analysis Report](https://app.powerbi.com/groups/me/reports/4a3d5089-ce16-4d25-a862-4976d74f1cfc/20aaa8ceaa8d0762c48d?experience=power-bi)
+[Open the EmporiUm Sales Analysis Report](https://app.powerbi.com/groups/me/reports/4a3d5089-ce16-4d25-a862-4976d74f1cfc/e2dbe4333d15e236bc9a?experience=power-bi)
 
 *The report is currently published in the Power BI personal workspace.*
 
