@@ -33,6 +33,14 @@ table Products
 
 		annotation SummarizationSetBy = Automatic
 
+	column Author
+		dataType: string
+		lineageTag: fcafde04-a2f4-4810-9145-1e76d5be94e0
+		summarizeBy: none
+		sourceColumn: Author
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Products = m
 		mode: import
 		source =
@@ -40,9 +48,13 @@ table Products
 				    Source = Excel.Workbook(File.Contents("C:\Users\herbertagbozo\Downloads\Capstone3_Sample_Sales.xlsx"), null, true),
 				    Products_Sheet = Source{[Item="Products",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Products_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Prod Num", type text}, {"Product", type any}, {"Category", type text}, {"Subcategory", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Prod Num", type text}, {"Product", type any}, {"Category", type text}, {"Subcategory", type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Product"}, #"book list", {"Book Title"}, "book list", JoinKind.LeftOuter),
+				    #"Expanded book list" = Table.ExpandTableColumn(#"Merged Queries", "book list", {"Author"}, {"Author"})
 				in
-				    #"Changed Type"
+				    #"Expanded book list"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

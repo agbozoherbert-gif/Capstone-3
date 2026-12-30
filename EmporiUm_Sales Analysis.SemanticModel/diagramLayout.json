@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 617.93061692718993,
+        "x": 616.00001017252612,
         "y": 0
       },
       "nodes": [
@@ -142,6 +142,16 @@
             "y": 534.71577976026765
           },
           "nodeIndex": "Sales Channel",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "book list",
+          "nodeLineageTag": "505b2dec-26bd-4472-8a8d-fdcce6f49b35",
           "size": {
             "height": 200,
             "width": 234

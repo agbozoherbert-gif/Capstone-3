@@ -1,108 +1,72 @@
-# EmporiUm Sales Analysis | Power BI
+# EmporiUm Sales Analysis
+## Capstone 3 — West Region
 
-## Interactive Dashboard
+### Project Overview
+This project analyzes EmporiUm's sales performance across the West Region, covering January 2022 through December 2025. The analysis combines physical store and online sales to evaluate revenue performance, customer transactions, product categories, geographic distribution, and sales trends.
 
-**[🚀 Open the Interactive Power BI Report](https://app.powerbi.com/groups/me/reports/4a3d5089-ce16-4d25-a862-4976d74f1cfc/20aaa8ceaa8d0762c48d?experience=power-bi)**
+The goal is to turn sales data into actionable business insights that support regional decision-making.
 
-Explore the report directly in Power BI Service. The dashboard provides an interactive view of sales performance across the West region.
+### Business Objective
+As the analyst supporting West Region Regional Director Cassie Chambers, this project evaluates the region's sales performance and identifies patterns across sales channels, states, store locations, and product categories.
 
-*Note: Power BI workspace permissions and licensing may be required to access the interactive report.*
+### Power BI Report
+The interactive report contains two pages:
 
----
-
-## Project Overview
-
-This project analyzes EmporiUm sales data from January 2022 through December 2025 using Microsoft Power BI.
-
-The analysis examines sales performance across physical store and online channels, product categories, geographic markets, and individual store locations.
-
-The goal is to transform raw sales data into meaningful business insights that support regional decision-making.
-
-## Business Objective
-
-Provide regional leadership with a clear understanding of:
-
-- Overall sales performance and revenue trends.
-- Differences between online and physical store sales.
-- Geographic sales distribution.
-- Product category and subcategory performance.
-- Top-performing store locations.
-- General-audience book sales.
-
-## Report Structure
-
-### Page 1 — West Region | Executive Overview
-
-An overview of regional sales performance featuring:
-
-- Key performance indicator cards.
+**Page 1 — West Region | Executive Overview**
+- Total Sales, Total Transactions, Average Transaction Value, and Online Sales Contribution.
 - Monthly sales trends from 2022–2025.
 - Sales distribution by state.
-- Product category performance.
-- Top 10 general-audience books by revenue.
+- Sales performance by product category.
+- Top 10 general-audience books by revenue, with author information available through visual tooltips.
 
-### Page 2 — West Region | Business Insights
-
-A deeper examination of the factors driving regional performance:
-
+**Page 2 — West Region | Business Insights**
 - Revenue by sales channel.
 - Year-over-year sales growth.
 - Top 10 store locations by revenue.
 - Top 10 product subcategories by revenue.
-- Interactive year and state slicers.
+- Year and state slicers for interactive analysis.
 
-## Tools and Technologies
+**[Open the Interactive Power BI Report](https://app.powerbi.com/groups/me/reports/4a3d5089-ce16-4d25-a862-4976d74f1cfc?pbi_source=desktop)**
 
-| Tool | Application |
-|---|---|
-| Microsoft Power BI | Dashboard development and reporting |
-| Power Query | Data cleaning and transformation |
-| DAX | Measures and calculations |
-| Git | Version control |
-| GitHub | Project documentation and source control |
-| Visual Studio Code | Project file management |
+*The report is currently published in the Power BI personal workspace.*
 
-## Data Preparation
+### Key Findings
+- Combined sales revenue reached **$114.72 million**.
+- The report records approximately **463,000 transactions**.
+- Average transaction value was **$247.71**.
+- Online sales contributed **60.4%** of total revenue.
+- Technology & Accessories led product categories with approximately **$101 million** in sales.
+- Online sales generated approximately **$69 million**, compared with approximately **$6 million** from physical stores.
+- Denver was the highest-revenue store location, generating approximately **$920,000**.
+- Laptops led product subcategories with approximately **$25 million** in sales.
 
-The project incorporates seven primary source tables:
+### Data Preparation and Analysis
+The project used Power Query to clean, transform, and combine the source datasets.
 
-1. Store Sales
-2. Online Sales
-3. Products
-4. Inventory Categories
-5. Store Locations
-6. Management Team
-7. Shipper List
-
-Additional preparation included:
-
-- Resolving missing category information through product matching.
-- Combining product information with physical and online sales.
+Key preparation activities included:
+- Cleaning and standardizing sales data.
 - Creating transaction dates for online sales.
-- Preparing regional director, store manager, and state-region mappings.
-- Integrating book title and author information.
+- Merging product information into sales tables.
+- Connecting store locations with state information.
+- Organizing regional and management reference tables.
+- Matching general-audience book titles with author information.
 
-## Key Areas of Analysis
+### Tools and Technologies
+- Microsoft Power BI
+- Power Query
+- DAX
+- Microsoft Excel
+- Git and GitHub
 
-- Revenue performance over time.
-- Online versus physical store revenue.
-- Geographic sales contribution.
-- Product category and subcategory revenue.
-- Store-level performance.
-- Year-over-year revenue growth.
+### Project Files
+- Power BI project file (`.pbip`)
+- Power BI report and semantic model folders
+- PDF export of the completed report
+- README documentation
 
-## Project Files
+### Video Demonstration
+**10-Minute Capstone Presentation:** [Add video link]
 
-The repository contains the Power BI project files, documentation, and supporting report materials.
-
-- `.pbip` — Power BI project entry point.
-- `.Report` — Report definitions and visual configurations.
-- `.SemanticModel` — Data model, relationships, and calculations.
-- `EmporiUm_Sales_Analysis.pdf` — Static report preview, if included.
-- `images/` — Dashboard screenshots, if included.
-
-## Author
-
-**Herbert Agbozo**
-
-Data Analytics Project | Capstone 3
+### Author
+**Herbert Agbozo**  
+Data Analyst | Capstone 3
