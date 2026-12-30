@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "5e1846c3290403605049",
   "position": {
-    "x": 605.1282051282052,
-    "y": 0,
+    "x": 605.63380281690149,
+    "y": 98.591549295774655,
     "z": 5000,
-    "height": 172.30769230769232,
-    "width": 674.87179487179492,
+    "height": 171.83098591549296,
+    "width": 674.64788732394368,
     "tabOrder": 5000
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Store Sales"
+                      "Entity": "Shipper List"
                     }
                   },
-                  "Property": "State"
+                  "Property": "Ship-to State"
                 }
               },
-              "queryRef": "Store Sales.State",
-              "nativeQueryRef": "State",
+              "queryRef": "Shipper List.Ship-to State",
+              "nativeQueryRef": "Ship-to State",
               "active": true
             }
           ]
@@ -62,7 +62,15 @@
       ],
       "data": [
         {
-          "properties": {}
+          "properties": {
+            "isInvertedSelectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ],
       "layout": [
@@ -93,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by State'"
+                  "Value": "'Online Sales Destination State'"
                 }
               }
             }
@@ -102,5 +110,81 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d6ae464a006d483d7051",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Shipper List"
+              }
+            },
+            "Property": "Ship-to State"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "Shipper List",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "s"
+                              }
+                            },
+                            "Property": "Ship-to State"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

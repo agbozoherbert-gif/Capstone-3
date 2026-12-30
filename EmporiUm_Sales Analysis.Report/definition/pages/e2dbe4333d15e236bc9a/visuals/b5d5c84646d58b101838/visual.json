@@ -3,10 +3,10 @@
   "name": "b5d5c84646d58b101838",
   "position": {
     "x": 0,
-    "y": 0,
+    "y": 98.591549295774655,
     "z": 4000,
-    "height": 172.30769230769232,
-    "width": 605.1282051282052,
+    "height": 171.83098591549296,
+    "width": 605.63380281690149,
     "tabOrder": 4000
   },
   "visual": {
@@ -169,7 +169,15 @@
       ],
       "data": [
         {
-          "properties": {}
+          "properties": {
+            "isInvertedSelectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ]
     },

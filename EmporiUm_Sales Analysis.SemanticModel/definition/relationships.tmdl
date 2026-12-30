@@ -54,3 +54,9 @@ relationship 8d0bc5aa-9507-53a9-4adf-369e18a6d921
 	fromColumn: 'Online Sales'.'Transaction Date'
 	toColumn: Calendar.Date
 
+relationship d646f770-72b7-f481-82ef-149e3c621223
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'State Regions'.State
+	toColumn: 'Shipper List'.'Ship-to State'
+

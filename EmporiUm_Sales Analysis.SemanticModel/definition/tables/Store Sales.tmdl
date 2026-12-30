@@ -122,6 +122,7 @@ table 'Store Sales'
 			
 			CALCULATE(
 			    SUM('Store Sales'[Sale Amount]),
+			    REMOVEFILTERS('State Regions'),
 			    'Store Sales'[State] = "Colorado"
 			)
 		lineageTag: 1fce4fae-c5cd-4969-b648-d52ce92f5cf6
@@ -130,18 +131,26 @@ table 'Store Sales'
 
 	measure 'West Region Subcategory Sales' =
 			
-			CALCULATE(
-			    SUM('Store Sales'[Sale Amount]),
-			    'Store Sales'[State] = "Colorado"
-			)
-			+
-			CALCULATE(
-			    SUM('Online Sales'[Sales Total]),
-			    TREATAS(
-			        VALUES('Store Sales'[Subcategory]),
-			        'Online Sales'[Subcategory]
+			VAR StoreRevenue =
+			    CALCULATE(
+			        SUM('Store Sales'[Sale Amount]),
+			        REMOVEFILTERS('State Regions'),
+			        'Store Sales'[State] = "Colorado"
 			    )
-			)
+			VAR OnlineRevenue =
+			    CALCULATE(
+			        SUM('Online Sales'[Sales Total]),
+			        TREATAS(
+			            VALUES('State Regions'[State]),
+			            'Online Sales'[Ship-to State]
+			        ),
+			        TREATAS(
+			            VALUES('Store Sales'[Subcategory]),
+			            'Online Sales'[Subcategory]
+			        )
+			    )
+			RETURN
+			    StoreRevenue + OnlineRevenue
 		lineageTag: 8b821620-5b7c-4fe8-949b-74e1cf584793
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -161,7 +170,7 @@ table 'Store Sales'
 	measure 'Previous Year Sales' =
 			
 			CALCULATE(
-			    [West Region Total Sales],
+			    [Selected State Sales],
 			    DATEADD('Calendar'[Date], -1, YEAR)
 			)
 		lineageTag: b7464b29-80bd-412c-a99a-ddd36ac997b9
@@ -171,10 +180,29 @@ table 'Store Sales'
 	measure 'YoY Sales Growth %' =
 			
 			DIVIDE(
-			    [West Region Total Sales] - [Previous Year Sales],
+			    [Selected State Sales] - [Previous Year Sales],
 			    [Previous Year Sales]
 			)
 		lineageTag: e8187f2e-94a2-439f-838b-ee6f9289de22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected State Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    REMOVEFILTERS('State Regions'),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
+			CALCULATE(
+			    SUM('Online Sales'[Sales Total]),
+			    TREATAS(
+			        VALUES('State Regions'[State]),
+			        'Online Sales'[Ship-to State]
+			    )
+			)
+		lineageTag: dd3f2440-4716-461d-bb24-db3f93f32018
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -270,9 +298,14 @@ table 'Store Sales'
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Products.Category", "Category"}, {"Products.Subcategory", "Subcategory"}, {"Products.Product", "Product"}}),
 				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns", {"Store ID"}, #"Store Locations", {"Store ID"}, "Store Locations", JoinKind.LeftOuter),
 				    #"Expanded Store Locations" = Table.ExpandTableColumn(#"Merged Queries1", "Store Locations", {"Store Location", "State"}, {"Store Locations.Store Location", "Store Locations.State"}),
-				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Store Locations",{{"Store Locations.Store Location", "Store Location"}, {"Store Locations.State", "State"}})
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Store Locations",{{"Store Locations.Store Location", "Store Location"}, {"Store Locations.State", "State"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","CT","Connecticut",Replacer.ReplaceText,{"State"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","NY","New York",Replacer.ReplaceText,{"State"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","ME","Maine",Replacer.ReplaceText,{"State"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","MA","Massachusetts",Replacer.ReplaceText,{"State"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Replaced Value3", each true)
 				in
-				    #"Renamed Columns1"
+				    #"Filtered Rows"
 
 	annotation PBI_NavigationStepName = Navigation
 

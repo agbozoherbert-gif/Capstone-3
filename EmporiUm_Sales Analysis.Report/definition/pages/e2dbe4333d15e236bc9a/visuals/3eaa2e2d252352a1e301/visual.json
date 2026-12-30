@@ -3,10 +3,10 @@
   "name": "3eaa2e2d252352a1e301",
   "position": {
     "x": 0,
-    "y": 480,
+    "y": 580.28169014084506,
     "z": 2000,
-    "height": 320,
-    "width": 605.1282051282052,
+    "height": 319.71830985915494,
+    "width": 605.63380281690149,
     "tabOrder": 2000
   },
   "visual": {
@@ -161,7 +161,7 @@
                                 "Source": "s1"
                               }
                             },
-                            "Property": "Store Sales Revenue"
+                            "Property": "West Region Store Location Sales"
                           }
                         }
                       }

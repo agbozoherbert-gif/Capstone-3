@@ -10,6 +10,7 @@ table 'Sales Channel'
 			    "Physical Store",
 			        CALCULATE(
 			            SUM('Store Sales'[Sale Amount]),
+			            REMOVEFILTERS('State Regions'),
 			            'Store Sales'[State] = "Colorado"
 			        )
 			)
