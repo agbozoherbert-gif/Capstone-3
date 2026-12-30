@@ -1,72 +1,93 @@
 # EmporiUm Sales Analysis
+
 ## Capstone 3 — West Region
 
-### Project Overview
-This project analyzes EmporiUm's sales performance across the West Region, covering January 2022 through December 2025. The analysis combines physical store and online sales to evaluate revenue performance, customer transactions, product categories, geographic distribution, and sales trends.
+**Power BI | Data Analytics | Year Up**
 
-The goal is to turn sales data into actionable business insights that support regional decision-making.
+## Project Overview
 
-### Business Objective
-As the analyst supporting West Region Regional Director Cassie Chambers, this project evaluates the region's sales performance and identifies patterns across sales channels, states, store locations, and product categories.
+This project analyzes EmporiUm sales performance, with a focus on the West Region. Using Power BI, the report combines physical store and online sales data to evaluate revenue, transaction activity, product performance, sales channels, and geographic trends.
 
-### Power BI Report
-The interactive report contains two pages:
+The analysis covers January 2022 through December 2025 and provides business insights to support regional decision-making.
 
-**Page 1 — West Region | Executive Overview**
-- Total Sales, Total Transactions, Average Transaction Value, and Online Sales Contribution.
+## Interactive Power BI Report
+
+[Open the EmporiUm Sales Analysis Report](https://app.powerbi.com/groups/me/reports/4a3d5089-ce16-4d25-a862-4976d74f1cfc/20aaa8ceaa8d0762c48d?experience=power-bi)
+
+*The report is currently published in the Power BI personal workspace.*
+
+## Report Structure
+
+### Page 1 — West Region | Executive Overview
+
+Provides a high-level view of West Region sales performance.
+
+- Total Sales: **$75.76 million**
+- Total Transactions: **174,000**
+- Average Transaction Value: **$434.23**
+- Online Sales Contribution: **91.5%**
 - Monthly sales trends from 2022–2025.
 - Sales distribution by state.
 - Sales performance by product category.
 - Top 10 general-audience books by revenue, with author information available through visual tooltips.
 
-**Page 2 — West Region | Business Insights**
-- Revenue by sales channel.
-- Year-over-year sales growth.
-- Top 10 store locations by revenue.
+### Page 2 — West Region | Business Insights
+
+Explores regional performance in greater detail.
+
+- Revenue by Sales Channel, comparing online sales with Colorado physical store sales.
+- Year-over-year sales growth from 2023–2025.
+- Top 10 Colorado store locations by revenue.
 - Top 10 product subcategories by revenue.
-- Year and state slicers for interactive analysis.
+- Interactive year and state slicers for further analysis.
 
-**[Open the Interactive Power BI Report](https://app.powerbi.com/groups/me/reports/4a3d5089-ce16-4d25-a862-4976d74f1cfc?pbi_source=desktop)**
+## Key Findings
 
-*The report is currently published in the Power BI personal workspace.*
+- West Region sales generated approximately **$75.76 million** across 174,000 transactions.
+- Online sales represented **91.5%** of West Region revenue.
+- Technology & Accessories was the leading product category, generating approximately **$49 million**.
+- Textbooks generated approximately **$14 million**, followed by Books (General) at approximately $5 million.
+- Denver and Greeley were the leading physical store locations in the Colorado analysis.
+- Laptops and Tablets were the strongest product subcategories, generating approximately $25 million and $13 million, respectively.
+- The year-over-year analysis shows improving sales growth by 2025.
 
-### Key Findings
-- Combined sales revenue reached **$114.72 million**.
-- The report records approximately **463,000 transactions**.
-- Average transaction value was **$247.71**.
-- Online sales contributed **60.4%** of total revenue.
-- Technology & Accessories led product categories with approximately **$101 million** in sales.
-- Online sales generated approximately **$69 million**, compared with approximately **$6 million** from physical stores.
-- Denver was the highest-revenue store location, generating approximately **$920,000**.
-- Laptops led product subcategories with approximately **$25 million** in sales.
+## Tools and Technologies
 
-### Data Preparation and Analysis
-The project used Power Query to clean, transform, and combine the source datasets.
-
-Key preparation activities included:
-- Cleaning and standardizing sales data.
-- Creating transaction dates for online sales.
-- Merging product information into sales tables.
-- Connecting store locations with state information.
-- Organizing regional and management reference tables.
-- Matching general-audience book titles with author information.
-
-### Tools and Technologies
-- Microsoft Power BI
+- Microsoft Power BI Desktop
 - Power Query
-- DAX
+- DAX (Data Analysis Expressions)
 - Microsoft Excel
 - Git and GitHub
 
-### Project Files
-- Power BI project file (`.pbip`)
-- Power BI report and semantic model folders
-- PDF export of the completed report
-- README documentation
+## Data Preparation and Analysis
 
-### Video Demonstration
-**10-Minute Capstone Presentation:** [Add video link]
+The project involved importing, cleaning, and transforming multiple source tables using Power Query.
 
-### Author
-**Herbert Agbozo**  
-Data Analyst | Capstone 3
+Key preparation activities included:
+
+- Cleaning and standardizing source data.
+- Correcting data types and handling data-quality issues.
+- Combining sales data with product and store information.
+- Creating a calendar table for time-based analysis.
+- Developing DAX measures for revenue, transactions, average transaction value, online contribution, and year-over-year growth.
+- Applying regional filters to distinguish Colorado physical store sales from online sales.
+
+## Project Files
+
+- `EmporiUm_Sales Analysis.pbip` — Power BI Project file.
+- `EmporiUm_Sales Analysis.Report/` — Report definition and visual configuration.
+- `EmporiUm_Sales Analysis.SemanticModel/` — Semantic model and data definitions.
+- `EmporiUm_Sales Analysis.pdf` — Exported report documentation.
+- `README.md` — Project overview and documentation.
+
+## Business Value
+
+The report gives regional leadership a clearer understanding of where revenue is generated, which product categories and subcategories perform best, and how online and physical store channels contribute to regional performance.
+
+These findings can support inventory planning, product decisions, channel strategy, and continued monitoring of regional sales performance.
+
+## Author
+
+**Herbert Agbozo**
+
+Data Analytics Capstone Project — Year Up

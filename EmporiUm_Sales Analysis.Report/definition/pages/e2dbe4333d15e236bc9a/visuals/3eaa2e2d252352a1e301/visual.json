@@ -42,11 +42,11 @@
                       "Entity": "Store Sales"
                     }
                   },
-                  "Property": "Store Sales Revenue"
+                  "Property": "West Region Store Location Sales"
                 }
               },
-              "queryRef": "Store Sales.Store Sales Revenue",
-              "nativeQueryRef": "Store Sales Revenue"
+              "queryRef": "Store Sales.West Region Store Location Sales",
+              "nativeQueryRef": "West Region Store Location Sales"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Store Sales"
                   }
                 },
-                "Property": "Store Sales Revenue"
+                "Property": "West Region Store Location Sales"
               }
             },
             "direction": "Descending"
@@ -204,6 +204,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "20a68aba78d59bc2b605",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Store Sales"
+              }
+            },
+            "Property": "West Region Store Location Sales"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

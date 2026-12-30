@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["Inventory Categories","Regional Directors","Online Sales","Products","Shipper List","Store Locations","Store Sales","Store Managers","State Regions","book list"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
 ref table 'Inventory Categories'
 ref table 'Regional Directors'

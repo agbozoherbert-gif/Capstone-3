@@ -5,8 +5,13 @@ table 'Sales Channel'
 			
 			SWITCH(
 			    SELECTEDVALUE('Sales Channel'[Channel]),
-			    "Physical Store", [Store Sales Revenue],
-			    "Online", [Online Sales Revenue]
+			    "Online",
+			        SUM('Online Sales'[Sales Total]),
+			    "Physical Store",
+			        CALCULATE(
+			            SUM('Store Sales'[Sale Amount]),
+			            'Store Sales'[State] = "Colorado"
+			        )
 			)
 		lineageTag: 8fea1799-9b42-46ea-915c-25e76ade6825
 

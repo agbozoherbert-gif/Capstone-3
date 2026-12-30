@@ -3,10 +3,10 @@
   "name": "dabe4cd949d28421d17d",
   "position": {
     "x": 0,
-    "y": 546.276150627615,
+    "y": 545.83333333333337,
     "z": 3000,
-    "height": 254.39330543933056,
-    "width": 1280,
+    "height": 254.16666666666669,
+    "width": 1280.5555555555557,
     "tabOrder": 3000
   },
   "visual": {
@@ -65,11 +65,11 @@
                       "Entity": "Store Sales"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "West Region Book Sales"
                 }
               },
-              "queryRef": "Store Sales.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "queryRef": "Store Sales.West Region Book Sales",
+              "nativeQueryRef": "West Region Book Sales"
             }
           ]
         }
@@ -84,7 +84,7 @@
                     "Entity": "Store Sales"
                   }
                 },
-                "Property": "Total Sales"
+                "Property": "West Region Book Sales"
               }
             },
             "direction": "Descending"
@@ -184,7 +184,7 @@
                                 "Source": "s"
                               }
                             },
-                            "Property": "Total Sales"
+                            "Property": "West Region Book Sales"
                           }
                         }
                       }
@@ -281,39 +281,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "e0bf02832100e0694aad",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Store Sales"
-              }
-            },
-            "Property": "Total Sales"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b4e159dddb7a449522d7",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Products"
-                  }
-                },
-                "Property": "Author"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
       },
       {
         "name": "adafd1917c9d23049788",

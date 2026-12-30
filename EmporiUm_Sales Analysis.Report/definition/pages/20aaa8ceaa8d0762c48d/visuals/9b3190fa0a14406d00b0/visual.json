@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Store Sales"
+                      "Entity": "State Regions"
                     }
                   },
                   "Property": "State"
                 }
               },
-              "queryRef": "Store Sales.State",
+              "queryRef": "State Regions.State",
               "nativeQueryRef": "State",
               "active": true
             }
@@ -42,11 +42,11 @@
                       "Entity": "Store Sales"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "West Region State Sales"
                 }
               },
-              "queryRef": "Store Sales.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "queryRef": "Store Sales.West Region State Sales",
+              "nativeQueryRef": "West Region State Sales"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Store Sales"
                   }
                 },
-                "Property": "Total Sales"
+                "Property": "West Region State Sales"
               }
             },
             "direction": "Descending"

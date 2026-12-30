@@ -1,38 +1,16 @@
 table 'Store Sales'
 	lineageTag: e7fd0397-659d-4550-949f-bdd99ea06cd3
 
-	measure 'Total Sales' = ```
-			
-			SUM('Store Sales'[Sale Amount]) +
-			SUM('Online Sales'[Sales Total]) 
-			```
-		lineageTag: abe612aa-adab-499f-9ac9-298dfde6fb9a
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Total Transactions' =
 			
-			COUNTROWS('Store Sales') +
+			CALCULATE(
+			    COUNTROWS('Store Sales'),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
 			COUNTROWS('Online Sales')
 		formatString: 0
 		lineageTag: f0021ae6-895c-4c6a-a074-162938f530fc
-
-	measure 'Average Transaction Value' =
-			
-			DIVIDE([Total Sales], [Total Transactions])
-		lineageTag: 8fe24192-dd9f-4ba3-8293-e93c3b33cfd3
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Online Sales Contribution' =
-			
-			DIVIDE(
-			    SUM('Online Sales'[Sales Total]),
-			    [Total Sales]
-			)
-		lineageTag: 7746ee84-da57-462b-8a49-1bc6cc14ed22
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Store Sales Revenue' =
 			
@@ -48,23 +26,155 @@ table 'Store Sales'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'West Region Category Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
+			CALCULATE(
+			    SUM('Online Sales'[Sales Total]),
+			    TREATAS(
+			        VALUES('Store Sales'[Category]),
+			        'Online Sales'[Category]
+			    )
+			)
+		lineageTag: f262cc5f-d637-446f-9890-8ffd8fd4d324
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'West Region Book Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
+			CALCULATE(
+			    SUM('Online Sales'[Sales Total]),
+			    TREATAS(
+			        VALUES('Store Sales'[Product]),
+			        'Online Sales'[Product]
+			    )
+			)
+		lineageTag: ce115eda-644b-4104-8fdd-26f3597a9082
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'West Region State Sales' =
+			
+			VAR SelectedState =
+			    SELECTEDVALUE('State Regions'[State])
+			VAR ColoradoStoreSales =
+			    IF(
+			        SelectedState = "Colorado",
+			        CALCULATE(
+			            SUM('Store Sales'[Sale Amount]),
+			            'Store Sales'[State] = "Colorado"
+			        ),
+			        0
+			    )
+			VAR OnlineStateSales =
+			    CALCULATE(
+			        SUM('Online Sales'[Sales Total]),
+			        TREATAS(
+			            {SelectedState},
+			            'Online Sales'[Ship-to State]
+			        )
+			    )
+			RETURN
+			    ColoradoStoreSales + OnlineStateSales
+		lineageTag: 4fe864e6-a3d9-469c-af14-97cafa2cf4c7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
+			SUM('Online Sales'[Sales Total])
+		lineageTag: 3ea4546d-9e11-4bcd-82b4-c4212b0b3baa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Transaction Value' =
+			
+			DIVIDE([Total Sales], [Total Transactions])
+		lineageTag: efaae040-d9fa-4f73-899c-ed6b07f4b7ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Online Sales Contribution' =
+			
+			DIVIDE(
+			    SUM('Online Sales'[Sales Total]),
+			    [Total Sales]
+			)
+		lineageTag: 772316d4-76ae-4dab-a6a4-53a3857f547b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'West Region Store Location Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    'Store Sales'[State] = "Colorado"
+			)
+		lineageTag: 1fce4fae-c5cd-4969-b648-d52ce92f5cf6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'West Region Subcategory Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
+			CALCULATE(
+			    SUM('Online Sales'[Sales Total]),
+			    TREATAS(
+			        VALUES('Store Sales'[Subcategory]),
+			        'Online Sales'[Subcategory]
+			    )
+			)
+		lineageTag: 8b821620-5b7c-4fe8-949b-74e1cf584793
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'West Region Total Sales' =
+			
+			CALCULATE(
+			    SUM('Store Sales'[Sale Amount]),
+			    'Store Sales'[State] = "Colorado"
+			)
+			+
+			SUM('Online Sales'[Sales Total])
+		lineageTag: 1c61f5d1-8dc4-40c2-b949-a266956474c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	measure 'Previous Year Sales' =
 			
 			CALCULATE(
-			    [Total Sales],
+			    [West Region Total Sales],
 			    DATEADD('Calendar'[Date], -1, YEAR)
 			)
-		lineageTag: 6c316cd8-474b-4a40-9fa1-1906aa55ad24
+		lineageTag: b7464b29-80bd-412c-a99a-ddd36ac997b9
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'YoY Sales Growth %' =
 			
 			DIVIDE(
-			    [Total Sales] - [Previous Year Sales],
+			    [West Region Total Sales] - [Previous Year Sales],
 			    [Previous Year Sales]
 			)
-		lineageTag: 0fd652e1-6385-43b1-a8f4-82c5d96d5b6c
+		lineageTag: e8187f2e-94a2-439f-838b-ee6f9289de22
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

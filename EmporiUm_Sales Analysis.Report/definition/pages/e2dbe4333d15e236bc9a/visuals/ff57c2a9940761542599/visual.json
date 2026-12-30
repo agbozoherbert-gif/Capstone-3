@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "ff57c2a9940761542599",
   "position": {
-    "x": 605.39373160921093,
-    "y": 480.99775936074292,
+    "x": 608.78048780487813,
+    "y": 483.90243902439028,
     "z": 3000,
-    "height": 319.28299543773454,
-    "width": 674.502605080582,
+    "height": 320,
+    "width": 671.219512195122,
     "tabOrder": 3000
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "Store Sales"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "West Region Subcategory Sales"
                 }
               },
-              "queryRef": "Store Sales.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "queryRef": "Store Sales.West Region Subcategory Sales",
+              "nativeQueryRef": "West Region Subcategory Sales"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Store Sales"
                   }
                 },
-                "Property": "Total Sales"
+                "Property": "West Region Subcategory Sales"
               }
             },
             "direction": "Descending"
@@ -161,7 +161,7 @@
                                 "Source": "s"
                               }
                             },
-                            "Property": "Total Sales"
+                            "Property": "West Region Subcategory Sales"
                           }
                         }
                       }
@@ -204,6 +204,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "9123814aa8757088d473",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Store Sales"
+              }
+            },
+            "Property": "West Region Subcategory Sales"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

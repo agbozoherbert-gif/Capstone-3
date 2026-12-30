@@ -83,7 +83,7 @@
                 }
               },
               "queryRef": "Store Sales.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "nativeQueryRef": "Total Sales1"
             }
           ]
         }

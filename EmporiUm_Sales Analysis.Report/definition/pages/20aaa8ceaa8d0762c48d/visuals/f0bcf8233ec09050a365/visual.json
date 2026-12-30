@@ -42,11 +42,11 @@
                       "Entity": "Store Sales"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "West Region Category Sales"
                 }
               },
-              "queryRef": "Store Sales.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "queryRef": "Store Sales.West Region Category Sales",
+              "nativeQueryRef": "West Region Category Sales"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Store Sales"
                   }
                 },
-                "Property": "Total Sales"
+                "Property": "West Region Category Sales"
               }
             },
             "direction": "Descending"
