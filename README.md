@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-This project analyzes EmporiUm sales performance, with a focus on the West Region. Using Power BI, the report combines physical store and online sales data to evaluate revenue, transaction activity, product performance, sales channels, and geographic trends.
+This project analyzes EmporiUm sales performance, focusing on the West Region. Using Power BI, the report combines Colorado physical store sales and online sales to evaluate revenue, transaction activity, product performance, sales channels, and geographic trends.
 
 The analysis covers January 2022 through December 2025 and provides business insights to support regional decision-making.
 
@@ -49,7 +49,7 @@ Explores regional performance in greater detail.
 - Textbooks generated approximately **$14 million**, followed by Books (General) at approximately $5 million.
 - Denver and Greeley were the leading physical store locations in the Colorado analysis.
 - Laptops and Tablets were the strongest product subcategories, generating approximately $25 million and $13 million, respectively.
-- The year-over-year analysis shows improving sales growth by 2025.
+- Year-over-year sales growth varied across the reporting period: approximately **66.3% in 2023**, **0.4% in 2024**, and **148.9% in 2025**.
 
 ## Tools and Technologies
 
@@ -79,6 +79,12 @@ Key preparation activities included:
 - `EmporiUm_Sales Analysis.SemanticModel/` — Semantic model and data definitions.
 - `EmporiUm_Sales Analysis.pdf` — Exported report documentation.
 - `README.md` — Project overview and documentation.
+
+## Video Demonstration
+
+The video demonstration walks through the EmporiUm Sales Analysis Power BI report, highlighting key West Region sales findings, interactive report filters, year-over-year performance, and the data preparation and modeling process.
+
+[Watch the Capstone 3 Video Demonstration](https://drive.google.com/file/d/1eIgt3q3FB7lNdCZsJfcrYp0ozxnu6BK9/view?usp=sharing)
 
 ## Business Value
 
